@@ -109,46 +109,8 @@ export default function ChangeDetectionModule() {
       {error ? <p className="error-text">{error}</p> : null}
       {activeYearMap && activeComparison ? (
         <>
-          <div style={{ marginTop: "1.25rem" }}>
-            <h3 style={{ marginBottom: "0.75rem" }}>1. Selected Year Land Maps</h3>
-            <p className="help-text" style={{ marginTop: 0 }}>
-              Review the classified land map for each selected year first, then inspect the detected change between
-              them below.
-            </p>
-            <div className="summary-grid change-summary" style={{ marginBottom: "1rem" }}>
-              {yearMaps.map((yearMap) => (
-                <button
-                  key={yearMap.id}
-                  type="button"
-                  onClick={() => setActiveYearId(yearMap.id)}
-                  style={{
-                    textAlign: "left",
-                    padding: "0.9rem 1rem",
-                    borderRadius: "14px",
-                    border: yearMap.id === activeYearMap.id ? "2px solid #166534" : "1px solid #d6d3d1",
-                    background: yearMap.id === activeYearMap.id ? "#f0fdf4" : "#ffffff",
-                    cursor: "pointer",
-                  }}
-                >
-                  <h3 style={{ margin: "0 0 0.35rem 0", fontSize: "1rem" }}>{yearMap.label}</h3>
-                  <p style={{ margin: 0, color: "#64748b" }}>Show land-cover map for this year.</p>
-                </button>
-              ))}
-            </div>
-
-            <MapView
-              tileUrl={activeYearMap.tileUrl}
-              center={activeYearMap.center}
-              zoom={activeYearMap.zoom}
-              legendItems={activeYearMap.legend}
-              legendTitle="Land-cover legend"
-              analysisLayerLabel={`Land classification (${activeYearMap.year})`}
-              analysisSubtitle={`Classified land cover for ${activeYearMap.year}. Use this as the baseline before checking the detected change maps.`}
-            />
-          </div>
-
           <div style={{ marginTop: "1.5rem" }}>
-            <h3 style={{ marginBottom: "0.75rem" }}>2. Combined Classification + Change Map</h3>
+            <h3 style={{ marginBottom: "0.75rem" }}>1. Combined Classification + Change Map</h3>
             <p className="help-text" style={{ marginTop: 0 }}>
               Pick an interval below and use the layer toggles on one map to show both years of land classification
               together with the detected change overlay.
@@ -225,6 +187,44 @@ export default function ChangeDetectionModule() {
                 </p>
               </article>
             </div>
+          </div>
+
+          <div style={{ marginTop: "1.25rem" }}>
+            <h3 style={{ marginBottom: "0.75rem" }}>2. Selected Year Land Maps</h3>
+            <p className="help-text" style={{ marginTop: 0 }}>
+              Review the classified land map for each selected year first, then inspect the detected change between
+              them below.
+            </p>
+            <div className="summary-grid change-summary" style={{ marginBottom: "1rem" }}>
+              {yearMaps.map((yearMap) => (
+                <button
+                  key={yearMap.id}
+                  type="button"
+                  onClick={() => setActiveYearId(yearMap.id)}
+                  style={{
+                    textAlign: "left",
+                    padding: "0.9rem 1rem",
+                    borderRadius: "14px",
+                    border: yearMap.id === activeYearMap.id ? "2px solid #166534" : "1px solid #d6d3d1",
+                    background: yearMap.id === activeYearMap.id ? "#f0fdf4" : "#ffffff",
+                    cursor: "pointer",
+                  }}
+                >
+                  <h3 style={{ margin: "0 0 0.35rem 0", fontSize: "1rem" }}>{yearMap.label}</h3>
+                  <p style={{ margin: 0, color: "#64748b" }}>Show land-cover map for this year.</p>
+                </button>
+              ))}
+            </div>
+
+            <MapView
+              tileUrl={activeYearMap.tileUrl}
+              center={activeYearMap.center}
+              zoom={activeYearMap.zoom}
+              legendItems={activeYearMap.legend}
+              legendTitle="Land-cover legend"
+              analysisLayerLabel={`Land classification (${activeYearMap.year})`}
+              analysisSubtitle={`Classified land cover for ${activeYearMap.year}. Use this as the baseline before checking the detected change maps.`}
+            />
           </div>
         </>
       ) : (
