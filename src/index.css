@@ -255,4 +255,23 @@ body {
   .summary-grid {
     grid-template-columns: 1fr;
   }
+
+  .gee-map-container {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+
+  .gee-layers-panel,
+  .gee-inspector-panel {
+    width: 100% !important;
+    border-right: none !important;
+    border-left: none !important;
+    border-bottom: 1px solid #ddd;
+    box-shadow: none !important;
+  }
+
+  .gee-map-container > div:nth-child(2) {
+    height: 400px !important;
+    flex: none !important;
+  }
 }
