@@ -7,12 +7,24 @@ let isInitialized = false;
 export async function initGEE() {
   if (isInitialized) return ee;
 
-  const keyFilePath = process.env.GEE_SERVICE_ACCOUNT_KEY || path.resolve(process.cwd(), 'gee-service-account.json');
-  if (!fs.existsSync(keyFilePath)) {
-    throw new Error(`GEE service account key not found at ${keyFilePath}. Set GEE_SERVICE_ACCOUNT_KEY env var or place a key at root.`);
-  }
+  let keyData;
+  const envKey = process.env.GEE_SERVICE_ACCOUNT_KEY;
 
-  const keyData = JSON.parse(fs.readFileSync(keyFilePath, 'utf-8'));
+  if (envKey && envKey.trim().startsWith('{')) {
+    // Attempt to parse the environment variable directly as a JSON string
+    try {
+      keyData = JSON.parse(envKey);
+    } catch (err) {
+      throw new Error('GEE_SERVICE_ACCOUNT_KEY env var is present but is not valid JSON.');
+    }
+  } else {
+    // Fall back to treating it as a file path
+    const keyFilePath = envKey || path.resolve(process.cwd(), 'gee-service-account.json');
+    if (!fs.existsSync(keyFilePath)) {
+      throw new Error(`GEE service account key not found. Ensure GEE_SERVICE_ACCOUNT_KEY env var is valid JSON, or place 'gee-service-account.json' at root.`);
+    }
+    keyData = JSON.parse(fs.readFileSync(keyFilePath, 'utf-8'));
+  }
 
   await new Promise((resolve, reject) => {
     ee.data.authenticateViaPrivateKey(keyData, (err) => {
